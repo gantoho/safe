@@ -1,0 +1,131 @@
+/* ========== Safe UI 最小主题样式 ========== */
+
+/* ---------- Button BEM ---------- */
+.safe-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    cursor: pointer;
+    font-family: system-ui, sans-serif;
+    font-weight: 500;
+    border-radius: var(--safe-radius, 6px);
+    font-size: var(--safe-font-size, 14px);
+    padding: 8px 20px;
+    transition: background-color 0.15s, box-shadow 0.15s, opacity 0.15s;
+    outline: none;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+/* Sizes */
+.safe-btn--sm {
+    padding: 4px 12px;
+    font-size: 12px;
+    border-radius: 4px;
+}
+.safe-btn--md {
+    padding: 8px 20px;
+    font-size: 14px;
+}
+.safe-btn--lg {
+    padding: 12px 28px;
+    font-size: 16px;
+}
+
+/* Variants */
+.safe-btn--filled {
+    background: var(--safe-primary, #3b82f6);
+    color: #ffffff;
+}
+.safe-btn--filled:hover {
+    background: #2563eb;
+}
+.safe-btn--filled:active,
+.safe-btn--pressed {
+    background: #1d4ed8;
+}
+.safe-btn--filled:focus-visible,
+.safe-btn--focused {
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.4);
+}
+
+.safe-btn--outlined {
+    background: transparent;
+    color: var(--safe-primary, #3b82f6);
+    border: 1px solid var(--safe-primary, #3b82f6);
+}
+.safe-btn--outlined:hover {
+    background: rgba(59, 130, 246, 0.06);
+}
+.safe-btn--outlined:active,
+.safe-btn--pressed {
+    background: rgba(59, 130, 246, 0.12);
+}
+.safe-btn--outlined:focus-visible,
+.safe-btn--focused {
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.4);
+}
+
+.safe-btn--text {
+    background: transparent;
+    color: var(--safe-primary, #3b82f6);
+}
+.safe-btn--text:hover {
+    background: rgba(59, 130, 246, 0.06);
+}
+.safe-btn--text:active,
+.safe-btn--pressed {
+    background: rgba(59, 130, 246, 0.12);
+}
+.safe-btn--text:focus-visible,
+.safe-btn--focused {
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.4);
+}
+
+.safe-btn--disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+.safe-btn--loading {
+    opacity: 0.7;
+    cursor: wait;
+    pointer-events: none;
+}
+
+/* ---------- Switch BEM ---------- */
+.safe-switch__track {
+    display: inline-flex;
+    align-items: center;
+    width: 44px;
+    height: 24px;
+    border-radius: 12px;
+    background: #d1d5db;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    position: relative;
+    user-select: none;
+    -webkit-user-select: none;
+}
+.safe-switch__track--checked {
+    background: var(--safe-primary, #3b82f6);
+}
+.safe-switch__track--disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.safe-switch__thumb {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #ffffff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+    transition: transform 0.2s;
+    position: absolute;
+    left: 2px;
+}
+.safe-switch__thumb[data-checked="true"] {
+    transform: translateX(20px);
+}

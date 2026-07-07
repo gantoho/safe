@@ -1,0 +1,16 @@
+[package]
+name = "safe"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+dioxus = { workspace = true }
+serde = { workspace = true }
+safe-macros = { path = "../safe-macros", optional = true }
+
+[features]
+default = ["macros"]
+macros = ["dep:safe-macros"]
